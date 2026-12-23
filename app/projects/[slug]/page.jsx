@@ -8,7 +8,8 @@ export function generateStaticParams() {
   return allProjects.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const p = getProject(params.slug);
   if (!p) return {};
   const title = `${p.name} – ${p.category} Furnishing Project`;
@@ -24,7 +25,8 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function ProjectPage({ params }) {
+export default async function ProjectPage(props) {
+  const params = await props.params;
   const project = getProject(params.slug);
   if (!project) notFound();
 

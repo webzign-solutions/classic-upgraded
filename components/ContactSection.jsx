@@ -8,13 +8,16 @@ import { contact, enquiryTypes } from "@/lib/contact-data";
 
 const ease = [0.22, 1, 0.36, 1];
 
+// CHANGE 1: logo path. Put your logo in public/images/logo.png (or change this path)
+const LOGO_SRC = "/images/logo.png";
+
 const WhatsAppIcon = ({ size = 18 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.47 0 .12 5.35.12 11.93c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.92 11.92 0 0 0 5.78 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.46-8.42ZM12.05 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.91a9.88 9.88 0 0 1 2.9 7.02c-.01 5.47-4.46 9.92-9.94 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.46-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z" />
   </svg>
 );
 
-/* ---------- left: dark details panel ---------- */
+/* ---------- left: white details panel with logo (CHANGE 2) ---------- */
 function DetailsPanel() {
   const items = [
     {
@@ -51,22 +54,30 @@ function DetailsPanel() {
   ];
 
   return (
-    <div className="relative flex flex-col overflow-hidden bg-charcoal p-8 text-white md:p-12">
+    <div className="relative flex flex-col overflow-hidden border-b border-black/5 bg-white p-8 text-ink md:p-12 lg:border-b-0 lg:border-r">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{ backgroundImage: "repeating-linear-gradient(90deg, #fff 0, #fff 1px, transparent 1px, transparent 46px)" }}
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        style={{ backgroundImage: "repeating-linear-gradient(90deg, #000 0, #000 1px, transparent 1px, transparent 46px)" }}
       />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand/40 blur-[110px]" />
-      <div aria-hidden="true" className="floaty pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 rounded-full bg-gold/20 blur-[90px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand/10 blur-[110px]" />
+      <div aria-hidden="true" className="floaty pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 rounded-full bg-gold/15 blur-[90px]" />
 
       <div className="relative">
-        <Reveal><SectionLabel light>Contact Details</SectionLabel></Reveal>
+        <Reveal>
+          <img
+            src={LOGO_SRC}
+            alt="Classic Furnishing"
+            className="mb-8 h-12 w-auto object-contain md:h-14"
+          />
+        </Reveal>
+
+        <Reveal delay={0.05}><SectionLabel>Contact Details</SectionLabel></Reveal>
         <Reveal delay={0.1}>
           <h2 className="max-w-sm text-3xl font-semibold leading-tight md:text-4xl">We would love to hear from you</h2>
         </Reveal>
         <Reveal delay={0.2}>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/65">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink/65">
             Curtains, blinds, flooring or a full interior, share your idea and we will guide you from the first sketch to the final installation.
           </p>
         </Reveal>
@@ -75,19 +86,19 @@ function DetailsPanel() {
           {items.map((it, i) => {
             const inner = (
               <>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition duration-300 group-hover:rotate-[360deg] group-hover:bg-brand">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand transition duration-300 group-hover:rotate-[360deg] group-hover:bg-brand group-hover:text-white">
                   {it.icon}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs text-white/55">{it.title}</span>
+                  <span className="block text-xs text-ink/55">{it.title}</span>
                   <span className="mt-0.5 block text-sm font-medium leading-snug">{it.body}</span>
                 </span>
                 {it.href && (
-                  <ArrowUpRight size={16} className="shrink-0 text-white/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                  <ArrowUpRight size={16} className="shrink-0 text-ink/30 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" />
                 )}
               </>
             );
-            const cls = "group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-white/25 hover:bg-white/[0.09]";
+            const cls = "group flex items-center gap-4 rounded-2xl border border-black/10 bg-cream/60 p-4 transition hover:border-brand/40 hover:bg-white hover:shadow-md";
             return (
               <motion.li
                 key={it.title}
@@ -148,6 +159,44 @@ function Field({ id, label, error, multiline = false, ...props }) {
   );
 }
 
+/* ---------- WhatsApp message (CHANGE 3) ---------- */
+
+// Emoji only for the enquiry type. If no keyword matches, no emoji is added.
+const typeEmoji = (type = "") => {
+  const t = type.toLowerCase();
+  if (t.includes("curtain")) return "🪟";
+  if (t.includes("blind")) return "🪟";
+  if (t.includes("floor")) return "🪵";
+  if (t.includes("wallpaper")) return "🖼️";
+  if (t.includes("carpet") || t.includes("rug")) return "🧶";
+  if (t.includes("sofa") || t.includes("furniture") || t.includes("upholster")) return "🛋️";
+  if (t.includes("interior")) return "🏠";
+  return "";
+};
+
+const buildWhatsAppText = ({ name, phone, type, message }) => {
+  const line = "━━━━━━━━━━━━━━━━━━";
+  const emoji = typeEmoji(type);
+
+  const parts = [
+    "*NEW ENQUIRY*",
+    "_Classic Furnishing Website_",
+    line,
+    "",
+    `*Name:* ${name}`,
+    `*Phone:* ${phone}`,
+    `*Interested In:* ${emoji ? emoji + " " : ""}${type}`,
+  ];
+
+  if (message) {
+    parts.push(`*Message:* ${message}`);
+  }
+
+  parts.push("", line, "Please get back to me. Thank you!");
+
+  return parts.join("\n");
+};
+
 /* ---------- right: enquiry form ---------- */
 function EnquiryForm() {
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
@@ -169,10 +218,17 @@ function EnquiryForm() {
     if (Object.keys(er).length) return;
 
     // The enquiry opens in WhatsApp, pre-filled, so it reaches the team instantly.
-    const text =
-      `Hello Classic Furnishing,\n\nName: ${form.name.trim()}\nPhone: ${form.phone.trim()}\nEnquiry: ${type}` +
-      (form.message.trim() ? `\nMessage: ${form.message.trim()}` : "");
-    window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    const text = buildWhatsAppText({
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      type,
+      message: form.message.trim(),
+    });
+    window.open(
+      `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
     setSent(true);
   };
 

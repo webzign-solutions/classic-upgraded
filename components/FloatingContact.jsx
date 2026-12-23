@@ -9,7 +9,7 @@ export default function FloatingContact() {
 
   return (
     <div
-      className="fixed right-4 z-50 flex flex-col items-end gap-3 sm:right-6"
+      className="pointer-events-none fixed right-4 z-50 flex flex-col items-end gap-3 sm:right-6"
       style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
     >
       {/* WhatsApp */}
@@ -18,12 +18,12 @@ export default function FloatingContact() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
-        className="group flex items-center gap-2"
+        className="pointer-events-none group flex items-center gap-2"
       >
         <span className="pointer-events-none hidden rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#1B1B1B] opacity-0 shadow-lg transition group-hover:opacity-100 sm:block">
           Chat on WhatsApp
         </span>
-        <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:-translate-y-1">
+        <span className="pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:-translate-y-1">
           {/* Soft pulse ring */}
           <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30 motion-reduce:hidden" />
           <svg
